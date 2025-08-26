@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Nom de votre entreprise -->
+    <title>Tiago Vertical Construction - Bâtisseurs d'Avenir en Côte d'Ivoire</title>
+    
+    <meta name="description" content="Tiago Vertical Construction, entreprise de construction et d'architecture à Abidjan, Côte d'Ivoire. Nous réalisons vos projets de construction résidentielle et commerciale avec expertise et qualité.">
+    
+    <!-- Icônes (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Polices de caractères (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. CSS - Styles Globaux et Variables (Adaptées au logo)
+           ========================================================================== */
+        :root {
+            --primary-color: #294861; /* Bleu marine du logo */
+            --secondary-color: #F0A04B; /* Orange du logo */
+            --accent-color: #6383A1; /* Bleu clair du logo */
+            --dark-color: #333333;
+            --light-color: #F4F6F7;
+            --white-color: #FFFFFF;
+            --gray-color: #7f8c8d;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Roboto', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--white-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-primary);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-bg {
+            background-color: var(--light-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-primary);
+        }
+
+        .btn:hover {
+            background-color: #d9862c;
+            transform: translateY(-2px);
+        }
+
+        /* Animation de fondu à l'apparition */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* ==========================================================================
+           2. CSS - Header et Navigation
+           ========================================================================== */
+        .header {
+            background-color: var(--white-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .nav-logo img {
+            height: 150px; /* Ajustez la taille du logo si besoin */
+            width: auto;
+            position: relative;
+            top: 1em;
+            background: white;
+            border-radius: 0 0 5em 5em;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 25px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--dark-color);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* ==========================================================================
+           3. CSS - Section Héro (Accueil)
+           ========================================================================== */
+        #accueil {
+            height: 100vh;
+            background: linear-gradient(rgba(41, 72, 97, 0.7), rgba(41, 72, 97, 0.8)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white-color);
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-family: var(--font-secondary);
+        }
+
+        /* ==========================================================================
+           4. CSS - Section À Propos
+           ========================================================================== */
+        #a-propos .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image { flex: 1; }
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-content { flex: 1; }
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .about-content p { margin-bottom: 1rem; }
+        .about-content ul { list-style: none; }
+        .about-content ul li { margin-bottom: 0.5rem; }
+        .about-content ul li i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        /* ==========================================================================
+           5. CSS - Section Services
+           ========================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white-color);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .service-card .icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* ==========================================================================
+           6. CSS - Section Réalisations (Portfolio)
+           ========================================================================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(41, 72, 97, 0.9), rgba(41, 72, 97, 0.1));
+            color: var(--white-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-overlay h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        .portfolio-overlay p {
+            font-size: 0.9rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+        .portfolio-item:hover .portfolio-overlay h4,
+        .portfolio-item:hover .portfolio-overlay p {
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           7. CSS - Section Contact
+           ========================================================================== */
+        #contact .container {
+             display: flex;
+             gap: 50px;
+             align-items: flex-start;
+        }
+        .contact-info { flex: 1; }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .contact-info-item .icon {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-right: 20px;
+            width: 50px;
+            text-align: center;
+        }
+        .contact-info-item h4 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .contact-form {
+            flex: 1.5;
+            background-color: var(--white-color);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-secondary);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .form-group textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        /* ==========================================================================
+           8. CSS - Footer
+           ========================================================================== */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white-color);
+        }
+        .footer-socials { margin: 20px 0; }
+        .footer-socials a {
+            color: var(--white-color);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        .footer-socials a:hover { color: var(--secondary-color); }
+        .footer-copyright { font-size: 0.9rem; }
+        
+
+        /* ==========================================================================
+           9. CSS - Responsive (Mobile & Tablette)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            h2 { font-size: 2rem; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            #contact .container { flex-direction: column; }
+            .contact-form { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: var(--white-color);
+                width: 100%;
+                height: calc(100vh - 80px);
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active { left: 0; }
+            .nav-item { margin: 2rem 0; }
+            .nav-link { font-size: 1.2rem; }
+            .hamburger { display: block; }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; }
+            #a-propos .container { flex-direction: column; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       1. HTML - Header et Navigation
+       ========================================================================== -->
+    <header class="header">
+        <nav class="navbar container">
+            <!-- Logo de l'entreprise -->
+            <a href="#accueil" class="nav-logo">
+                <img src="./logo.png" alt="logo tiago vertical construction" />
+            </a>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li class="nav-item"><a href="#a-propos" class="nav-link">À Propos</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="#realisations" class="nav-link">Réalisations</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==========================================================================
+           2. HTML - Section Héro (Accueil)
+           ========================================================================== -->
+        <section id="accueil">
+            <div class="hero-content fade-in">
+                <h1>Élevons Vos Projets, Bâtissons l'Avenir.</h1>
+                <p>Tiago Vertical Construction, votre partenaire de confiance pour des constructions de qualité en Côte d'Ivoire.</p>
+                <a href="#contact" class="btn">Demander un Devis</a>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           3. HTML - Section À Propos
+           ========================================================================== -->
+        <section id="a-propos">
+            <div class="container">
+                <div class="about-image fade-in">
+                     <!-- Remplacez cette image par une photo de votre équipe ou d'un projet phare -->
+                    <img src="https://images.unsplash.com/photo-1581092916327-4553d1a84f56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Équipe d'architectes et d'ingénieurs">
+                </div>
+                <div class="about-content fade-in">
+                    <h2>Qui Sommes-Nous ?</h2>
+                    <h3>Une nouvelle ère pour la construction ivoirienne.</h3>
+                    <p>
+                        <strong>Tiago Vertical Construction</strong> est une jeune entreprise dynamique née de la passion de bâtir et de développer le paysage architectural de la Côte d'Ivoire. Nous allions les techniques de construction modernes au savoir-faire local pour livrer des ouvrages de qualité supérieure.
+                    </p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Expertise technique et suivi rigoureux des chantiers.</li>
+                        <li><i class="fas fa-check-circle"></i> Utilisation de matériaux durables et de qualité.</li>
+                        <li><i class="fas fa-check-circle"></i> Respect des délais et des budgets convenus.</li>
+                        <li><i class="fas fa-check-circle"></i> Une équipe passionnée et à l'écoute de vos besoins.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           4. HTML - Section Services
+           ========================================================================== -->
+        <section id="services" class="section-bg">
+            <div class="container">
+                <h2 class="fade-in">Nos Services</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="icon"><i class="fas fa-drafting-compass"></i></div>
+                        <h3>Conception & Architecture</h3>
+                        <p>De l'esquisse à la réalisation des plans 3D, nous donnons vie à vos idées en concevant des espaces fonctionnels et esthétiques.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="icon"><i class="fas fa-hard-hat"></i></div>
+                        <h3>Construction en Dur</h3>
+                        <p>Nous sommes spécialisés dans la construction neuve : villas, immeubles résidentiels et bâtiments commerciaux, avec une garantie de solidité.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="icon"><i class="fas fa-tools"></i></div>
+                        <h3>Rénovation & Extension</h3>
+                        <p>Modernisez votre bien immobilier. Nous prenons en charge tous vos projets de rénovation, d'aménagement intérieur et d'extension.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==========================================================================
+           5. HTML - Section Réalisations (Portfolio)
+           ========================================================================== -->
+        <section id="realisations">
+            <div class="container">
+                <h2 class="fade-in">Nos Réalisations</h2>
+                <p style="text-align: center; margin-top: -2rem; margin-bottom: 2rem;" class="fade-in">En tant que nouvelle entreprise, voici des exemples de projets que notre expertise nous permet de réaliser.</p>
+                <div class="portfolio-grid">
+                    <!-- Projet 1 -->
+                    <div class="portfolio-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1588854337236-6889d631f385?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Villa moderne">
+                        <div class="portfolio-overlay">
+                            <h4>Villa Moderne - Cocody</h4>
+                            <p>Architecture contemporaine</p>
+                        </div>
+                    </div>
+                    <!-- Projet 2 -->
+                    <div class="portfolio-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Immeuble résidentiel">
+                        <div class="portfolio-overlay">
+                            <h4>Immeuble Résidentiel - Marcory</h4>
+                            <p>Construction neuve</p>
+                        </div>
+                    </div>
+                    <!-- Projet 3 -->
+                    <div class="portfolio-item fade-in">
+                        <img src="https://images.unsplash.com/photo-1600585152225-358b54d5ae94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Bureau commercial">
+                        <div class="portfolio-overlay">
+                            <h4>Bureaux Commerciaux - Plateau</h4>
+                            <p>Aménagement professionnel</p>
+                        </div>
+                    </div>
+                    <!-- Ajoutez plus de projets ici quand vous en aurez -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           6. HTML - Section Contact
+           ========================================================================== -->
+        <section id="contact" class="section-bg">
+            <div class="container">
+                <div class="contact-info fade-in">
+                    <h2>Contactez-Nous</h2>
+                    <p>Prêt à démarrer votre projet ? Contactez notre équipe pour discuter de vos besoins et obtenir un devis personnalisé.</p>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Adresse</h4>
+                            <!-- Mettez votre adresse ici -->
+                            <p>Abidjan, Cocody, Riviera Palmeraie</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                             <!-- Mettez votre email ici -->
+                            <p>contact@tiagovertical.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Téléphone</h4>
+                             <!-- Mettez votre numéro ici -->
+                            <p>+225 07 00 00 00 00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form fade-in" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Votre Nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Votre Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Sujet de votre message" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Décrivez votre projet..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Envoyer le Message</button>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+       7. HTML - Footer
+       ========================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Tiago Vertical Construction</div>
+            <p>Construire aujourd'hui, pour un avenir solide en Côte d'Ivoire.</p>
+            <div class="footer-socials">
+                <!-- Mettez les liens vers vos réseaux sociaux -->
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-copyright">
+                &copy; <span id="year"></span> Tiago Vertical Construction. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==========================================================================
+       8. JAVASCRIPT - Interactivité du site
+       ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Gestion du menu hamburger sur mobile ---
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+            
+            // --- Animation de fondu au défilement ---
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOptions = {
+                threshold: 0.2, // L'élément devient visible quand 20% est dans le viewport
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('visible');
+                        appearOnScroll.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+            
+            // --- Simulation d'envoi de formulaire ---
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Empêche la page de se recharger
+                alert('Merci pour votre message ! Nous vous recontacterons bientôt.');
+                contactForm.reset(); // Vide les champs du formulaire
+            });
+
+            // --- Mise à jour automatique de l'année dans le footer ---
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+        });
+    </script>
+</body>
+</html>
